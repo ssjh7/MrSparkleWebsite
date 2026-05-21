@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mr Sparkle Swimming Pool Services Website
 
-## Getting Started
+Fresh Next.js website for `mrsparklepools.com.au`.
 
-First, run the development server:
+Business details used on the site:
+
+- Mr Sparkle Swimming Pool Services
+- Owner: Shannon Stevens
+- ABN: 98 417 610 810
+- Email: ssjh7@hotmail.com
+- Phone: 0487 569 095
+- Location displayed publicly: Brisbane, QLD
+- Service areas: Brisbane, Logan, Ipswich, Redlands, Gold Coast surrounds
+
+No residential address is displayed. No GoDaddy login, password, domain authority code, or transfer code is needed for this project.
+
+## Install
+
+```bash
+npm install
+```
+
+## Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+If port 3000 is busy, Next.js may offer another local port.
 
-## Learn More
+## Build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Optional production preview after a successful build:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run start
+```
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Recommended simple path:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a GitHub repository for this project.
+2. Push the `website-v1` branch.
+3. Import the repository into Vercel.
+4. Set the production branch after review.
+5. Add the custom domain `mrsparklepools.com.au` in Vercel.
+6. Follow Vercel's DNS instructions in GoDaddy manually.
+
+Do not push to `main` or `master` until Shannon approves.
+
+## Connect `mrsparklepools.com.au` Through GoDaddy DNS
+
+Manual DNS flow:
+
+1. Log in to GoDaddy yourself.
+2. Open DNS management for `mrsparklepools.com.au`.
+3. In Vercel, add `mrsparklepools.com.au` and copy the DNS records Vercel shows.
+4. In GoDaddy, add or update the records exactly as Vercel provides them.
+5. Common Vercel setup is an apex `A` record plus a `www` `CNAME`, but use the current values shown by Vercel at deployment time.
+6. Wait for DNS propagation.
+7. Confirm both `mrsparklepools.com.au` and `www.mrsparklepools.com.au` resolve correctly.
+
+This repo does not need GoDaddy passwords, domain authority codes, transfer codes, or domain transfer access.
+
+## Contact Form Connection Options
+
+The contact form in `src/app/contact/page.tsx` is front-end ready. It intentionally does not include secret API keys.
+
+Places to add configuration later:
+
+- Formspree: add the Formspree endpoint to the form `action` and use `method="POST"`.
+- EmailJS: add public EmailJS client setup in a client component, but keep private values out of the bundle.
+- Netlify Forms: add Netlify form attributes if deploying on Netlify.
+- Resend: create a Next.js route handler such as `src/app/api/contact/route.ts` and store the Resend API key in `.env.local`.
+- Vercel serverless function: create a route handler and store all secrets in Vercel Environment Variables.
+
+Never hard-code private API keys in React components or commit them to git.
+
+## Replace Later
+
+- Final logo and favicon
+- Real pool service photos
+- Real Google review embeds or selected review snippets
+- Approved Squirter product renders
+- Final form delivery provider and environment variables
+- Analytics or conversion tracking, if desired
+
+## Scripts
+
+```bash
+npm run dev
+npm run lint
+npm run build
+npm run start
+```
