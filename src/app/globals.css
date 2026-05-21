@@ -75,3 +75,39 @@ html {
   top: -30%;
   width: 28%;
 }
+
+@keyframes product-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-14px) scale(1.01);
+  }
+}
+
+.product-float {
+  animation: product-float 8s ease-in-out infinite;
+}
+
+.innovation-shell {
+  background:
+    radial-gradient(circle at 18% 18%, rgb(34 211 238 / 0.24), transparent 28%),
+    radial-gradient(circle at 78% 20%, rgb(250 204 21 / 0.16), transparent 24%),
+    linear-gradient(135deg, #020617 0%, #082f49 48%, #031923 100%);
+}
+
+.innovation-grid {
+  background-image:
+    linear-gradient(rgb(103 232 249 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(103 232 249 / 0.08) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asset-shine::after,
+  .float-slow,
+  .product-float {
+    animation: none;
+  }
+}

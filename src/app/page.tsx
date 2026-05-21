@@ -135,46 +135,75 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-slate-50 px-5 py-16 sm:px-8">
-        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3">
-          <div className="chrome-panel rounded-3xl border border-white p-8 lg:col-span-2">
-            <p className="text-sm font-black uppercase tracking-[0.22em] text-cyan-700">
-              Upcoming innovation
+      <section className="innovation-shell relative overflow-hidden px-5 py-20 text-white sm:px-8 lg:py-28">
+        <div className="innovation-grid absolute inset-0 opacity-60" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
+        <div className="relative mx-auto max-w-7xl">
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="inline-flex rounded-full border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-xs font-black uppercase tracking-[0.24em] text-cyan-100 shadow-lg shadow-cyan-950/30 backdrop-blur">
+              Smart Pool Innovation
             </p>
-            <h2 className="mt-3 text-4xl font-black text-sky-950">
-              Squirter prototype concepts in development.
+            <h2 className="mt-6 text-5xl font-black leading-tight sm:text-6xl">
+              Future smart pool automation by Mr Sparkle.
             </h2>
-            <p className="mt-4 max-w-2xl leading-7 text-slate-600">
-              Mr Sparkle is exploring future product ideas under The Squirter
-              range. These are upcoming prototypes and future product
-              development concepts, not products currently for sale.
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-sky-100">
+              Introducing The Squirter prototype family: a future-facing product
+              direction for modern pool care, currently in prototype
+              development and not commercially available.
             </p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {prototypes.map((prototype) => (
+          </div>
+
+          <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1fr]">
+            {prototypes.slice(0, 2).map((prototype, index) => (
+              <Link
+                href="/products-innovation"
+                key={prototype.name}
+                className="group relative min-h-[460px] overflow-hidden rounded-[2rem] border border-white/10 bg-white/8 shadow-2xl shadow-black/30 transition duration-500 hover:-translate-y-2 hover:border-cyan-200/40 hover:shadow-cyan-400/20"
+              >
                 <div
-                  key={prototype.name}
-                  className="rounded-2xl border border-white bg-white/75 p-5 shadow-sm"
-                >
-                  <div className="mb-4 h-24 rounded-2xl bg-[linear-gradient(135deg,#e2e8f0,#67e8f9,#ffffff)]" />
-                  <h3 className="font-black text-sky-950">{prototype.name}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">
-                    Upcoming prototype.
+                  className={[
+                    "absolute inset-0 opacity-75 blur-3xl transition duration-700 group-hover:opacity-100",
+                    index === 0
+                      ? "bg-[radial-gradient(circle_at_50%_35%,rgba(56,189,248,0.55),transparent_42%)]"
+                      : "bg-[radial-gradient(circle_at_50%_35%,rgba(250,204,21,0.45),transparent_42%)]",
+                  ].join(" ")}
+                />
+                <Image
+                  src={prototype.cardImage}
+                  alt={`${prototype.name} prototype render`}
+                  fill
+                  sizes="(min-width: 1024px) 48vw, 92vw"
+                  className="object-cover opacity-90 transition duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.1)_0%,rgba(2,6,23,0.08)_40%,rgba(2,6,23,0.88)_100%)]" />
+                <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
+                  <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-100">
+                    {prototype.status}
+                  </p>
+                  <h3 className="mt-3 text-3xl font-black">
+                    {prototype.name}
+                  </h3>
+                  <p className="mt-3 max-w-xl leading-7 text-sky-100">
+                    Designed for modern pool care. More information coming soon.
                   </p>
                 </div>
-              ))}
-            </div>
+              </Link>
+            ))}
           </div>
-          <div className="rounded-3xl border border-dashed border-sky-200 bg-white p-8">
-            <p className="text-sm font-black uppercase tracking-[0.22em] text-cyan-700">
-              Reviews
+
+          <div className="mt-10 flex flex-col items-center justify-between gap-5 rounded-[2rem] border border-white/10 bg-white/8 p-6 backdrop-blur-md sm:flex-row">
+            <p className="max-w-3xl text-sm leading-7 text-sky-100">
+              The Squirter Blue, The Squirter Yellow, and Little Squirt are
+              shown as future product development concepts. No pricing,
+              availability, technical internals, or manufacturing details are
+              published here.
             </p>
-            <h2 className="mt-3 text-3xl font-black text-sky-950">
-              Google reviews placeholder
-            </h2>
-            <p className="mt-4 leading-7 text-slate-600">
-              Add real Google Business Profile reviews or a review widget here
-              after launch assets are ready.
-            </p>
+            <Link
+              href="/products-innovation"
+              className="shrink-0 rounded-full bg-cyan-300 px-7 py-4 text-sm font-black text-sky-950 shadow-xl shadow-cyan-950/20 transition hover:-translate-y-1 hover:bg-cyan-200"
+            >
+              Learn More
+            </Link>
           </div>
         </div>
       </section>

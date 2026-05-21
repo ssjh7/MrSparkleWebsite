@@ -53,17 +53,29 @@ export const services = [
 export const prototypes = [
   {
     name: "The Squirter Blue",
+    shortName: "Blue",
+    image: "/innovation/squirter-blue-hero.webp",
+    cardImage: "/innovation/squirter-blue-card.webp",
+    status: "Currently in prototype development",
     description:
-      "Upcoming prototype concept focused on targeted water movement and future pool-service innovation.",
+      "Future smart pool automation by Mr Sparkle, designed for modern pool care and a cleaner daily experience.",
   },
   {
     name: "The Squirter Yellow",
+    shortName: "Yellow",
+    image: "/innovation/squirter-yellow-hero.webp",
+    cardImage: "/innovation/squirter-yellow-card.webp",
+    status: "Currently in prototype development",
     description:
-      "Upcoming prototype concept exploring a highly visible variant for continued field testing and design refinement.",
+      "A bold prototype concept exploring a highly visible design language for the next era of pool-service innovation.",
   },
   {
     name: "The Squirter Mini / Little Squirt remote",
+    shortName: "Little Squirt",
+    image: "/innovation/little-squirt-remote.webp",
+    cardImage: "/innovation/little-squirt-remote.webp",
+    status: "Future companion concept",
     description:
-      "Future product development concept for a smaller remote-friendly unit. Not currently offered for sale.",
+      "A compact future companion concept for simple pool-side control. More information coming soon.",
   },
 ];
