@@ -54,3 +54,24 @@ html {
 .float-slow {
   animation: float-slow 6s ease-in-out infinite;
 }
+
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-120%) rotate(12deg);
+  }
+  100% {
+    transform: translateX(220%) rotate(12deg);
+  }
+}
+
+.asset-shine::after {
+  animation: shine-sweep 7s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+  content: "";
+  height: 160%;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: -30%;
+  width: 28%;
+}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { SocialLinks } from "@/components/SocialLinks";
 import { navItems, site } from "@/lib/site";
 
@@ -7,9 +8,10 @@ export function SiteFooter() {
     <footer className="border-t border-sky-100 bg-sky-950 text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.3fr_0.8fr_1fr]">
         <div>
-          <div className="mb-4 inline-flex rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm font-black uppercase tracking-[0.2em] text-cyan-100">
-            Mr Sparkle
-          </div>
+          <BrandLogo
+            className="mb-5 h-24 w-32 rounded-2xl bg-white/95 shadow-xl shadow-sky-950/20 ring-white/15"
+            sizes="128px"
+          />
           <p className="max-w-md text-sm leading-7 text-sky-100">
             Premium pool cleaning, maintenance, equipment installs, inspections,
             and troubleshooting across Brisbane and surrounding service areas.

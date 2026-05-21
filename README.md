@@ -89,8 +89,7 @@ Never hard-code private API keys in React components or commit them to git.
 
 ## Replace Later
 
-- Final logo and favicon
-- Real pool service photos
+- Additional real pool service photos, if desired
 - Real Google review embeds or selected review snippets
 - Approved Squirter product renders
 - Final form delivery provider and environment variables

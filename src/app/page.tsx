@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { prototypes, services, site } from "@/lib/site";
 
 export default function Home() {
@@ -8,6 +10,11 @@ export default function Home() {
         <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(90deg,rgba(14,165,233,0.12),rgba(34,211,238,0.2),rgba(255,255,255,0))]" />
         <div className="mx-auto grid min-h-[calc(100svh-76px)] max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
           <div className="relative z-10">
+            <BrandLogo
+              className="mb-7 h-28 w-44 rounded-[1.4rem] bg-white/95 shadow-xl shadow-cyan-200/40"
+              sizes="176px"
+              priority
+            />
             <p className="mb-5 inline-flex rounded-full border border-cyan-200 bg-white/80 px-4 py-2 text-xs font-black uppercase tracking-[0.22em] text-sky-800 shadow-sm">
               Brisbane pool care by Shannon Stevens
             </p>
@@ -42,28 +49,32 @@ export default function Home() {
           </div>
 
           <div className="relative">
-            <div className="water-glow float-slow min-h-[480px] rounded-[2rem] border border-white p-5 shadow-2xl shadow-sky-950/15">
-              <div className="flex h-full min-h-[440px] flex-col justify-between rounded-[1.5rem] border border-white/80 bg-white/45 p-6 backdrop-blur-sm">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.18em] text-sky-800">
-                    Logo placeholder
-                  </span>
-                  <span className="rounded-full bg-sky-950 px-4 py-2 text-xs font-black text-white">
-                    Fast local response
+            <div className="water-glow float-slow min-h-[520px] rounded-[2rem] border border-white p-4 shadow-2xl shadow-sky-950/15 sm:p-5">
+              <div className="relative asset-shine flex h-full min-h-[480px] overflow-hidden rounded-[1.5rem] border border-white/80 bg-sky-950 shadow-inner">
+                <Image
+                  src="/brand/mr-sparkle-promo-pool.webp"
+                  alt="Mr Sparkle pool service promotional graphic with clean swimming pool"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 45vw, 92vw"
+                  className="object-cover transition duration-700 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.04)_0%,rgba(3,105,161,0.08)_46%,rgba(8,47,73,0.5)_100%)]" />
+                <div className="absolute left-4 right-4 top-4 flex items-center justify-between gap-3 sm:left-6 sm:right-6 sm:top-6">
+                  <BrandLogo
+                    className="h-20 w-28 rounded-2xl shadow-xl shadow-sky-950/20"
+                    sizes="112px"
+                  />
+                  <span className="rounded-full border border-white/35 bg-white/85 px-4 py-2 text-xs font-black text-sky-950 shadow-lg backdrop-blur">
+                    Brisbane pool service
                   </span>
                 </div>
-                <div className="grid gap-4">
-                  <div className="rounded-3xl border border-white/80 bg-white/55 p-5 shadow-lg shadow-sky-950/10">
-                    <p className="text-xs font-black uppercase tracking-[0.2em] text-cyan-700">
-                      Pool photo placeholder
-                    </p>
-                    <div className="mt-5 h-40 rounded-2xl bg-[linear-gradient(135deg,#0ea5e9,#22d3ee_45%,#f8fafc)] shadow-inner" />
-                  </div>
+                <div className="absolute bottom-4 left-4 right-4 rounded-3xl border border-white/25 bg-white/82 p-4 shadow-2xl shadow-sky-950/20 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:p-5">
                   <div className="grid grid-cols-3 gap-3">
                     {["Clean", "Balanced", "Ready"].map((label) => (
                       <div
                         key={label}
-                        className="rounded-2xl border border-white/90 bg-white/70 p-4 text-center text-sm font-black text-sky-950"
+                        className="rounded-2xl border border-cyan-100 bg-white/80 p-4 text-center text-sm font-black text-sky-950 shadow-sm"
                       >
                         {label}
                       </div>
@@ -78,25 +89,47 @@ export default function Home() {
 
       <section className="bg-white px-5 py-16 sm:px-8">
         <div className="mx-auto max-w-7xl">
-          <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
+            <div className="grid gap-6">
+              <div>
+                <p className="text-sm font-black uppercase tracking-[0.22em] text-cyan-700">
+                  Services
+                </p>
+                <h2 className="mt-3 text-4xl font-black text-sky-950">
+                  Everyday service, urgent recoveries, and equipment support.
+                </h2>
+              </div>
+              <div className="relative asset-shine overflow-hidden rounded-3xl border border-sky-100 bg-sky-950 shadow-xl shadow-sky-950/10">
+                <Image
+                  src="/brand/mr-sparkle-promo-services-card.webp"
+                  alt="Mr Sparkle promotional graphic showing pool cleaning and maintenance services"
+                  width={640}
+                  height={640}
+                  sizes="(min-width: 1024px) 32vw, 92vw"
+                  className="h-auto w-full object-cover opacity-95 transition duration-700 hover:scale-105"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-sky-950/85 to-transparent p-5">
+                  <p className="text-sm font-black uppercase tracking-[0.18em] text-cyan-100">
+                    Local Queensland pool care
+                  </p>
+                </div>
+              </div>
+            </div>
             <div>
               <p className="text-sm font-black uppercase tracking-[0.22em] text-cyan-700">
-                Services
+                What Mr Sparkle handles
               </p>
-              <h2 className="mt-3 text-4xl font-black text-sky-950">
-                Everyday service, urgent recoveries, and equipment support.
-              </h2>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {services.slice(0, 9).map((service) => (
-                <Link
-                  href="/services"
-                  key={service}
-                  className="rounded-2xl border border-sky-100 bg-slate-50 p-5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-1 hover:border-cyan-200 hover:bg-white hover:text-sky-900 hover:shadow-lg"
-                >
-                  {service}
-                </Link>
-              ))}
+              <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {services.slice(0, 9).map((service) => (
+                  <Link
+                    href="/services"
+                    key={service}
+                    className="rounded-2xl border border-sky-100 bg-slate-50 p-5 text-sm font-bold text-slate-700 shadow-sm transition hover:-translate-y-1 hover:border-cyan-200 hover:bg-white hover:text-sky-900 hover:shadow-lg hover:shadow-cyan-100"
+                  >
+                    {service}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { services, site } from "@/lib/site";
 
@@ -58,18 +59,31 @@ export default function ServicesPage() {
   return (
     <>
       <section className="bg-[linear-gradient(180deg,#ecfeff,#ffffff)] px-5 py-16 sm:px-8 lg:py-24">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-sm font-black uppercase tracking-[0.22em] text-cyan-700">
-            Services
-          </p>
-          <h1 className="mt-4 max-w-4xl text-5xl font-black leading-tight text-sky-950">
-            Pool care, recovery, inspections, and equipment support.
-          </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
-            Mr Sparkle supports pool owners across {site.serviceAreas.join(", ")}
-            with practical service, clear communication, and no published
-            residential address.
-          </p>
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.95fr_0.75fr] lg:items-center">
+          <div>
+            <p className="text-sm font-black uppercase tracking-[0.22em] text-cyan-700">
+              Services
+            </p>
+            <h1 className="mt-4 max-w-4xl text-5xl font-black leading-tight text-sky-950">
+              Pool care, recovery, inspections, and equipment support.
+            </h1>
+            <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600">
+              Mr Sparkle supports pool owners across{" "}
+              {site.serviceAreas.join(", ")} with practical service, clear
+              communication, and no published residential address.
+            </p>
+          </div>
+          <div className="relative asset-shine overflow-hidden rounded-[2rem] border border-white bg-sky-950 shadow-2xl shadow-sky-950/15">
+            <Image
+              src="/brand/mr-sparkle-promo-services.webp"
+              alt="Mr Sparkle swimming pool services promotional graphic"
+              width={1080}
+              height={1080}
+              priority
+              sizes="(min-width: 1024px) 38vw, 92vw"
+              className="h-auto w-full object-cover transition duration-700 hover:scale-105"
+            />
+          </div>
         </div>
       </section>
 
@@ -91,7 +105,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="bg-sky-950 px-5 py-14 text-white sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.95fr_0.45fr] lg:items-center">
           <div>
             <p className="text-sm font-black uppercase tracking-[0.22em] text-cyan-200">
               Service areas
@@ -100,12 +114,24 @@ export default function ServicesPage() {
               {site.serviceAreas.join(" / ")}
             </p>
           </div>
-          <Link
-            href="/contact"
-            className="rounded-full bg-cyan-300 px-7 py-4 text-center text-sm font-black text-sky-950 transition hover:-translate-y-1 hover:bg-cyan-200"
-          >
-            Request a booking
-          </Link>
+          <div className="grid gap-4">
+            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-white/10 p-2">
+              <Image
+                src="/brand/mr-sparkle-promo-pool.webp"
+                alt="Clean pool promotional graphic by Mr Sparkle"
+                width={1080}
+                height={1080}
+                sizes="(min-width: 1024px) 24vw, 92vw"
+                className="aspect-[4/3] rounded-2xl object-cover"
+              />
+            </div>
+            <Link
+              href="/contact"
+              className="rounded-full bg-cyan-300 px-7 py-4 text-center text-sm font-black text-sky-950 transition hover:-translate-y-1 hover:bg-cyan-200"
+            >
+              Request a booking
+            </Link>
+          </div>
         </div>
       </section>
 

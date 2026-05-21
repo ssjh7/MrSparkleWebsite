@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { SocialLinks } from "@/components/SocialLinks";
 import { navItems, site } from "@/lib/site";
 
@@ -7,9 +8,11 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-white/70 bg-white/85 shadow-sm shadow-sky-950/5 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8">
         <Link href="/" className="group flex items-center gap-3" aria-label="Home">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-sky-100 bg-gradient-to-br from-white via-cyan-50 to-sky-100 text-sm font-black text-sky-700 shadow-inner shadow-white">
-            MS
-          </span>
+          <BrandLogo
+            className="h-14 w-14 rounded-xl transition duration-300 group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:shadow-cyan-200/40"
+            sizes="56px"
+            priority
+          />
           <span className="leading-tight">
             <span className="block text-sm font-black uppercase tracking-[0.18em] text-sky-950">
               Mr Sparkle
