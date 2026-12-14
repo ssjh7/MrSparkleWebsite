@@ -7,7 +7,7 @@ Business details used on the site:
 - Mr Sparkle Swimming Pool Services
 - Owner: Shannon Stevens
 - ABN: 98 417 610 810
-- Email: ssjh7@hotmail.com
+- Email: sales@mrsparklepools.com.au
 - Phone: 0487 569 095
 - Location displayed publicly: Brisbane, QLD
 - Service areas: Brisbane, Logan, Ipswich, Redlands, Gold Coast surrounds

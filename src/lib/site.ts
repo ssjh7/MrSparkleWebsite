@@ -4,10 +4,10 @@ export const site = {
   url: "https://mrsparklepools.com.au",
   owner: "Shannon Stevens",
   abn: "98 417 610 810",
-  email: "ssjh7@hotmail.com",
+  email: "sales@mrsparklepools.com.au",
   phoneDisplay: "0487 569 095",
   phoneHref: "tel:+61487569095",
-  emailHref: "mailto:ssjh7@hotmail.com",
+  emailHref: "mailto:sales@mrsparklepools.com.au",
   location: "Brisbane, QLD",
   serviceAreas: [
     "Brisbane",
