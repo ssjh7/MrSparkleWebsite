@@ -7,7 +7,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/70 bg-white/85 shadow-sm shadow-sky-950/5 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8">
-        <Link href="/" className="group flex items-center gap-3" aria-label="Home">
+        <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="Home">
           <BrandLogo
             className="h-14 w-14 rounded-xl transition duration-300 group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:shadow-cyan-200/40"
             sizes="56px"
@@ -31,14 +31,14 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-4 py-2 transition hover:bg-cyan-50 hover:text-sky-800"
+              className="whitespace-nowrap rounded-full px-3 py-2 transition hover:bg-cyan-50 hover:text-sky-800"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 sm:flex">
+        <div className="hidden shrink-0 items-center gap-3 sm:flex">
           <SocialLinks />
           <a
             href={site.phoneHref}

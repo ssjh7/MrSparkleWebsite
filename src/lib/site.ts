@@ -21,6 +21,7 @@ export const site = {
 export const navItems = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Pool Shop", href: "/pool-shop" },
   { label: "Products / Innovation", href: "/products-innovation" },
   { label: "About", href: "/about" },
   { label: "Your Pool", href: "/your-pool" },
