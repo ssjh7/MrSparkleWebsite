@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function PoolShopPage() {
   return (
-    <div className="bg-slate-50">
-      <section className="border-b border-cyan-100 bg-linear-to-br from-sky-50 via-cyan-50 to-sky-100">
+    <div className="aqua-routed aqua-shop-wrap">
+      <section className="aqua-shop-heading">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
           <h1 className="text-5xl font-black tracking-tight text-sky-950 sm:text-6xl">Pool shop</h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-700">

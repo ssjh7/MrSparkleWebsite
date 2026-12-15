@@ -41,7 +41,12 @@ export function PoolShop() {
         if (!response.ok) throw new Error("Catalogue unavailable");
         return response.json() as Promise<Catalogue>;
       })
-      .then((data) => { if (!controller.signal.aborted) setCatalogue(data); })
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        setCatalogue(data);
+        const requestedCategory = new URLSearchParams(window.location.search).get("category");
+        if (requestedCategory && data.categories.some(([id]) => id === requestedCategory)) setCategory(requestedCategory);
+      })
       .catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [attempt]);
@@ -85,13 +90,13 @@ export function PoolShop() {
     if (quantity > 0) update[id] = Math.min(20, quantity);
     else delete update[id];
     setBasket(update);
-    try { window.localStorage.setItem(key, JSON.stringify(update)); } catch { /* Keep the current trolley usable. */ }
+    try { window.localStorage.setItem(key, JSON.stringify(update)); window.dispatchEvent(new Event("sparkle-quote-change")); } catch { /* Keep the current trolley usable. */ }
     setNotice(added ? `${lookup.get(id)?.[2] ?? "Item"} added to your quote trolley.` : "Quote trolley updated.");
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
-      <div className={`${panel} flex flex-wrap items-end gap-4`}>
+    <div className="mx-auto max-w-7xl pt-1 pb-6">
+      <div className={`${panel} aqua-shop-controls flex flex-wrap items-end gap-4`}>
         <label className="min-w-[min(100%,15rem)] flex-1 space-y-1.5 text-sm font-bold text-sky-950">
           <span className="flex items-center gap-2"><FiSearch aria-hidden="true" /> Search products</span>
           <input type="search" value={q} onChange={(event) => { setQ(event.target.value); setPage(1); }} className={input} placeholder="Name, brand or part number" />
@@ -135,7 +140,7 @@ export function PoolShop() {
       ) : <p role="status" className="mt-6 text-slate-600">Loading products…</p>)}
       {catalogue && (
         <>
-          <div className="my-5 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-700">
+          <div className="aqua-shop-count my-4 flex flex-wrap items-center justify-between gap-2 text-sm">
             <p role="status" className="font-bold text-sky-950">{filtered.length.toLocaleString("en-AU")} {filtered.length === 1 ? "product" : "products"}</p>
             <p>Reference RRPs are in AUD including GST. Retailers set their own prices, stock and shipping.</p>
           </div>
@@ -144,7 +149,7 @@ export function PoolShop() {
             {rows.map((item) => {
               const [id, sku, name, kind, brand, retailer, supplier, rrp] = item;
               return (
-                <li key={id} className={`${panel} flex flex-col gap-3`}>
+                <li key={id} className={`${panel} aqua-shop-card flex flex-col gap-3`}>
                   <p className="text-xs font-semibold text-sky-800">{categoryNames.get(kind)}{brand && brand !== "Unspecified" ? ` · ${brand}` : ""}</p>
                   <h2 className="text-lg leading-snug font-bold text-sky-950">{name}</h2>
                   <p className="text-sm text-slate-600">Part number: {sku}</p>

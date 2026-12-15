@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <>
+    <div className="aqua-routed aqua-contact">
       <section className="bg-[linear-gradient(180deg,#f8fdff,#ffffff)] px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
@@ -52,6 +52,6 @@ export default function ContactPage() {
           <EnquiryForm />
         </div>
       </section>
-    </>
+    </div>
   );
 }

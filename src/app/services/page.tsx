@@ -57,7 +57,7 @@ const serviceDetails = [
 
 export default function ServicesPage() {
   return (
-    <>
+    <div className="aqua-routed aqua-services">
       <section className="bg-[linear-gradient(180deg,#ecfeff,#ffffff)] px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.95fr_0.75fr] lg:items-center">
           <div>
@@ -104,7 +104,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-sky-950 px-5 py-14 text-white sm:px-8">
+      <section className="aqua-dark-panel bg-sky-950 px-5 py-14 text-white sm:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.95fr_0.45fr] lg:items-center">
           <div>
             <p className="text-sm font-black uppercase tracking-[0.22em] text-cyan-200">
@@ -152,6 +152,6 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

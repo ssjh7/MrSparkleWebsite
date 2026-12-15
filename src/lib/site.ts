@@ -20,11 +20,13 @@ export const site = {
 
 export const navItems = [
   { label: "Home", href: "/" },
+  { label: "Pool shop", href: "/pool-shop" },
   { label: "Services", href: "/services" },
-  { label: "Pool Shop", href: "/pool-shop" },
-  { label: "Products / Innovation", href: "/products-innovation" },
-  { label: "About", href: "/about" },
+  { label: "Service areas", href: "/service-areas" },
   { label: "Your Pool", href: "/your-pool" },
+  { label: "Our work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Products / Innovation", href: "/products-innovation" },
   { label: "Contact / Booking", href: "/contact" },
 ];
 
