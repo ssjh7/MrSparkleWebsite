@@ -1,0 +1,97 @@
+{
+  "pumps": [
+    "Pool pumps",
+    "pump",
+    "Circulation pumps, solar pumps and variable-speed options."
+  ],
+  "cartridge-filters": [
+    "Cartridge filters",
+    "cartridge",
+    "Explore complete cartridge filtration systems."
+  ],
+  "sand-filters": [
+    "Sand & media filters",
+    "filter",
+    "Complete sand, glass-media and other media filtration systems."
+  ],
+  "filter-elements": [
+    "Replacement cartridges",
+    "elements",
+    "Replacement filter elements for pools and spas, not complete housings. Match the brand and model; confirm the dimensions and end fittings before ordering."
+  ],
+  "filter-media": [
+    "Filter media",
+    "elements",
+    "Glass media, sand and other filter media."
+  ],
+  "chlorinators": [
+    "Chlorinators & cell packages",
+    "salt",
+    "Chlorination systems and mineral oxidisers. Confirm cell and controller inclusions before ordering."
+  ],
+  "chlorinator-cells": [
+    "Chlorinator cells only",
+    "cell",
+    "Replacement cells. Verify the exact chlorinator brand and model."
+  ],
+  "robot-cleaners": [
+    "Robotic pool cleaners",
+    "robot",
+    "Explore automated pool cleaners and related accessories."
+  ],
+  "suction-cleaners": [
+    "Suction pool cleaners",
+    "suction",
+    "Suction cleaners and associated cleaning equipment."
+  ],
+  "heating": [
+    "Pool & spa heating",
+    "heater",
+    "Heat pumps, inline and gas heating options."
+  ],
+  "lighting": [
+    "Pool lighting",
+    "light",
+    "Pool lights, compatible fittings and lighting accessories."
+  ],
+  "automation": [
+    "Pool automation",
+    "automation",
+    "Pool controllers, monitoring and automation equipment."
+  ],
+  "maintenance": [
+    "Maintenance equipment",
+    "maintenance",
+    "Brushes, nets, poles, vacuums and maintenance tools."
+  ],
+  "water-care": [
+    "Pool & spa water care",
+    "care",
+    "Water-care supplies. Product handling and delivery restrictions may apply."
+  ],
+  "plumbing": [
+    "Plumbing & accessories",
+    "plumbing",
+    "Pool fittings, valves, unions and related equipment."
+  ],
+  "spare-parts": [
+    "Replacement & spare parts",
+    "parts",
+    "Find parts by model name or supplier part number."
+  ],
+  "spa": [
+    "Spa equipment",
+    "spa",
+    "Spa-specific equipment and fittings."
+  ],
+  "covers": [
+    "Covers & rollers",
+    "cover",
+    "Request availability and measurements for pool covers and rollers."
+  ],
+  "other": [
+    "Other pool accessories",
+    "maintenance",
+    "Browse additional accessories or enquire about a specific product."
+  ]
+}
