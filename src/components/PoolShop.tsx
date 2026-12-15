@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { FiArrowUpRight, FiSearch, FiShoppingCart } from "react-icons/fi";
 import { site } from "@/lib/site";
+import { PickupCheckout, PickupReceipt } from "@/components/PickupCheckout";
 
 type SupplierLink = [path: string, kind: "search" | "listing" | "related" | "range" | "info"];
 type Item = [id: string, sku: string, name: string, category: string, brand: string,
@@ -91,6 +92,7 @@ export function PoolShop() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
+      <PickupReceipt />
       <div className={`${panel} flex flex-wrap items-end gap-4`}>
         <label className="min-w-[min(100%,15rem)] flex-1 space-y-1.5 text-sm font-bold text-sky-950">
           <span className="flex items-center gap-2"><FiSearch aria-hidden="true" /> Search products</span>
@@ -126,7 +128,8 @@ export function PoolShop() {
               ))}
             </ul>
             <a href={email} className="inline-block rounded-lg bg-sky-950 px-4 py-2.5 font-bold text-white hover:bg-sky-800">Open quote email</a>
-            <p className="mt-2 text-sm text-slate-700">Press Send in your email app. No payment is taken; we’ll confirm pricing, stock and pickup or delivery.</p>
+            <p className="mt-2 text-sm text-slate-700">Press Send in your email app. Sending a quote request doesn’t take a payment; we’ll confirm pricing, stock and pickup or delivery.</p>
+            <PickupCheckout items={items.map(({ item, qty }) => ({id: item[0], quantity: qty}))} />
           </>
         )}
       </section>
