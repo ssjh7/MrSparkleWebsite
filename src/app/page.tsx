@@ -45,6 +45,7 @@ export default function Home() {
               >
                 Email Mr Sparkle
               </a>
+              <Link href="/pool-shop" className="rounded-full border border-sky-200 bg-white px-7 py-4 text-center text-sm font-black text-sky-900 shadow-sm transition hover:-translate-y-1 hover:border-cyan-300 hover:bg-cyan-50">Browse the pool shop</Link>
             </div>
           </div>
 
