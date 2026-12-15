@@ -23,6 +23,7 @@ export const navItems = [
   { label: "Services", href: "/services" },
   { label: "Products / Innovation", href: "/products-innovation" },
   { label: "About", href: "/about" },
+  { label: "Your Pool", href: "/your-pool" },
   { label: "Contact / Booking", href: "/contact" },
 ];
 

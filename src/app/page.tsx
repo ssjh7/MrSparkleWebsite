@@ -135,6 +135,24 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="meet-shannon" className="bg-cyan-50/70 px-5 py-12 sm:px-8 lg:py-16">
+        <div className="mx-auto grid max-w-5xl gap-7 rounded-3xl border border-cyan-100 bg-white p-5 shadow-sm sm:grid-cols-[minmax(165px,240px)_1fr] sm:p-7 lg:items-center lg:gap-12">
+          <figure className="mx-auto w-full max-w-[260px]">
+            <Image src="/meet-shannon.jpg" alt="Shannon Stevens in his Mr Sparkle polo beside a blue pool on a job" width={640} height={800} sizes="260px" className="h-auto w-full rounded-2xl" />
+            <figcaption className="mt-2 text-xs text-slate-600">AI-assisted crop of a real job photo.</figcaption>
+          </figure>
+          <div>
+            <h2 className="text-3xl font-black tracking-tight text-sky-950 sm:text-4xl">Meet Shannon</h2>
+            <p className="mt-2 text-sm font-bold text-sky-800">Owner and pool technician, Mr Sparkle</p>
+            <p className="mt-4 max-w-[50ch] leading-7 text-slate-700">Whether you need a regular service, a new pump or help bringing an older pool back to life, I can help you work out what’s worth doing.</p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/contact" className="rounded-full bg-sky-950 px-5 py-3 text-sm font-bold text-white hover:bg-sky-800">Request a pool visit</Link>
+              <Link href="/your-pool" className="rounded-full border border-sky-200 px-5 py-3 text-sm font-bold text-sky-950 hover:bg-cyan-50">Calculate pool volume</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="innovation-shell relative overflow-hidden px-5 py-20 text-white sm:px-8 lg:py-28">
         <div className="innovation-grid absolute inset-0 opacity-60" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" />
@@ -218,9 +236,7 @@ export default function Home() {
               Book pool service or ask Shannon a question.
             </h2>
             <p className="mt-4 max-w-2xl text-sky-100">
-              Front-end booking is ready now, with form delivery options
-              documented for Formspree, Resend, EmailJS, Netlify Forms, or a
-              Vercel serverless function.
+              Get in touch for availability, pool service or an equipment quote. Shannon will confirm the next steps with you.
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
