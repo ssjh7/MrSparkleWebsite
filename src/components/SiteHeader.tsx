@@ -24,7 +24,7 @@ export function SiteHeader() {
         </Link>
 
         <nav
-          className="hidden items-center gap-1 rounded-full border border-slate-200 bg-white/70 p-1 text-sm font-semibold text-slate-600 shadow-sm xl:flex"
+          className="hidden items-center gap-1 rounded-full border border-slate-200 bg-white/70 p-1 text-sm font-semibold text-slate-600 shadow-sm 2xl:flex"
           aria-label="Main navigation"
         >
           {navItems.map((item) => (
@@ -49,7 +49,7 @@ export function SiteHeader() {
         </div>
       </div>
       <nav
-        className="flex gap-2 overflow-x-auto border-t border-slate-100 px-5 py-3 text-xs font-bold text-slate-600 sm:px-8 xl:hidden"
+        className="flex gap-2 overflow-x-auto border-t border-slate-100 px-5 py-3 text-xs font-bold text-slate-600 sm:px-8 2xl:hidden"
         aria-label="Mobile navigation"
       >
         {navItems.map((item) => (
