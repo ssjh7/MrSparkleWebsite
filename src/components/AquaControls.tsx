@@ -5,12 +5,13 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FiGrid, FiShoppingCart, FiStar, FiX } from "react-icons/fi";
 import { site } from "@/lib/site";
+import { ShopArt } from "@/components/ShopArt";
 
 const trolleyKey = "mr-sparkle-quote-trolley-v1";
 const styleKey = "mr-sparkle-water-style-v1";
 const positionKey = "mr-sparkle-trolley-position";
 type Basket = Record<string, number>;
-type Item = [id: string, sku: string, name: string, ...rest: unknown[]];
+type Item = [id: string, sku: string, name: string, category: string, ...rest: unknown[]];
 
 function storedBasket(): Basket {
   try {
@@ -71,7 +72,7 @@ export function AquaControls() {
   }, [visible, count, items.length]);
 
   const selected = items.filter(([id]) => Boolean(basket[id]));
-  const destination = `${site.emailHref}?subject=${encodeURIComponent("Pool shop quote enquiry")}&body=${encodeURIComponent(["Hi Shannon,", "", "Please quote these pool items:", ...selected.map(([id, sku, name]) => `${basket[id]} � ${name.slice(0, 58)} [${sku}]`), "", "Pickup or delivery:", "Suburb and postcode:", "Installation needed:", "", "Thanks,"].join("\r\n"))}`;
+  const destination = `${site.emailHref}?subject=${encodeURIComponent("Pool shop quote enquiry")}&body=${encodeURIComponent(["Hi Shannon,", "", "Please quote these pool items:", ...selected.map(([id, sku, name]) => `${basket[id]} × ${name.slice(0, 58)} [${sku}]`), "", "Pickup or delivery:", "Suburb and postcode:", "Installation needed:", "", "Thanks,"].join("\r\n"))}`;
   const change = (value: string) => { setStyle(value); try { localStorage.setItem(styleKey, value); } catch { /* Optional. */ } };
   function position(value: number, save = false) {
     const next = Math.max(22, Math.min(82, value));
@@ -92,7 +93,7 @@ export function AquaControls() {
     </div>
     {visible && <aside id="aqua-trolley-panel" className="aqua-trolley-panel" aria-labelledby="aqua-trolley-title">
       <header><div><h2 id="aqua-trolley-title">Your trolley</h2><p>{count} {count === 1 ? "item" : "items"} for a quote</p></div><button ref={closeButton} type="button" className="aqua-round" aria-label="Close trolley" onClick={() => { setVisible(false); toggler.current?.focus(); }}><FiX aria-hidden="true"/></button></header>
-      <article>{count === 0 ? <p>Add equipment in the pool shop to request a quote.</p> : failed ? <p>Couldn't load the saved items. Open the shop to try again.</p> : !items.length ? <p role="status">Loading saved items.</p> : <ul>{selected.map(([id, sku, name]) => <li key={id}><strong>{name}</strong><p>{sku} � Qty {basket[id]}</p></li>)}</ul>}</article>
+      <article>{count === 0 ? <p>Add equipment in the pool shop to request a quote.</p> : failed ? <p>Couldn't load the saved items. Open the shop to try again.</p> : !items.length ? <p role="status">Loading saved items.</p> : <ul>{selected.map(([id, sku, name, category]) => <li key={id}><div className="shop-drawer-item"><ShopArt category={category} sizes="60px" /><div><strong>{name}</strong><p>{sku} · Qty {basket[id]}</p></div></div></li>)}</ul>}</article>
       <footer>{selected.length > 0 && <><a href={destination} className="aqua-button">Open quote email</a><p>Press Send in your email app. This doesn't take payment.</p></>}<Link href="/pool-shop" className="aqua-button aqua-secondary" onClick={() => setVisible(false)}>{count > 0 ? "Edit items in pool shop" : "Browse the pool shop"}</Link></footer>
     </aside>}
   </>;

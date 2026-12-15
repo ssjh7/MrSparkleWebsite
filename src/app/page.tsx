@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
+import { ShopArt } from "@/components/ShopArt";
 
 const categories = [
   ["Pool pumps", "Circulation and variable-speed pumps", "pumps"],
@@ -28,8 +29,8 @@ export default function Home() {
         <figcaption>From our real pool jobs</figcaption>
       </figure>
     </section>
-    <section className="aqua-promo">
-      <figure><Image src="/aqua/installation.jpg" fill sizes="(max-width: 600px) 120px, 320px" alt="Pool equipment installation from a Mr Sparkle job"/></figure>
+    <section className="aqua-promo shop-art-promo">
+      <figure><ShopArt category="heating" sizes="(max-width: 600px) 120px, 320px" /></figure>
       <div><div className="aqua-kicker">Pool equipment upgrades</div><h2>Make pool season last longer.</h2>
         <p>Explore pool heat pumps or ask us what would suit your pool.</p>
         <Link className="aqua-button" href="/pool-shop?category=heating">Explore pool heating</Link>
@@ -37,7 +38,7 @@ export default function Home() {
     </section>
     <section className="aqua-block">
       <div className="aqua-block-heading"><div><h2>Explore the pool shop</h2><p>Find equipment and parts by model or part number.</p></div><Link href="/pool-shop">View complete catalogue <FiArrowUpRight aria-hidden="true"/></Link></div>
-      <div className="aqua-category-grid">{categories.map(([label, detail, category]) => <Link key={category} href={`/pool-shop?category=${category}`} className="aqua-category-card"><strong>{label}</strong><span>{detail}</span><FiArrowUpRight aria-hidden="true" /></Link>)}</div>
+      <div className="aqua-category-grid">{categories.map(([label, detail, category]) => <Link key={category} href={`/pool-shop?category=${category}`} className="aqua-category-card shop-home-card"><figure><ShopArt category={category} sizes="(max-width: 640px) 45vw, 280px" /></figure><div><strong>{label}</strong><span>{detail}</span><FiArrowUpRight aria-hidden="true" /></div></Link>)}</div>
     </section>
     <section className="aqua-profile" id="meet-shannon">
       <Image src="/meet-shannon.jpg" width={640} height={800} sizes="(max-width: 640px) 100vw, 260px" alt="Shannon Stevens in his Mr Sparkle polo beside a blue pool on a job"/>

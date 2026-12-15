@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ShopEquipmentTiles } from "@/components/ShopEquipmentTiles";
 import { PoolVolume } from "@/components/PoolVolume";
 import { site } from "@/lib/site";
 
@@ -23,6 +24,7 @@ export default function YourPoolPage() {
         <PoolVolume />
       </div>
     </section>
+    <ShopEquipmentTiles />
     </div>
   );
 }

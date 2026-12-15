@@ -6,6 +6,7 @@ import { AquaControls } from "@/components/AquaControls";
 import { site } from "@/lib/site";
 import "./globals.css";
 import "./aqua.css";
+import "./shop-visual.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
