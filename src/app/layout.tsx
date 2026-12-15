@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { FloatingMessage } from "@/components/FloatingMessage";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
+import { AquaFooter } from "@/components/AquaFooter";
+import { AquaHeader } from "@/components/AquaHeader";
+import { AquaControls } from "@/components/AquaControls";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./aqua.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -41,11 +43,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full bg-white text-slate-950">
-        <SiteHeader />
+      <body className="aqua-site">
+        <AquaHeader />
         <main>{children}</main>
-        <SiteFooter />
+        <AquaFooter />
         <FloatingMessage />
+        <AquaControls />
       </body>
     </html>
   );

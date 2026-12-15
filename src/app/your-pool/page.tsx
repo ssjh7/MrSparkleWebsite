@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function YourPoolPage() {
   return (
+    <div className="aqua-routed aqua-your-pool">
     <section className="bg-gradient-to-b from-cyan-50 to-white px-5 py-12 sm:px-8 lg:py-20">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[.85fr_1fr] lg:items-start">
         <div>
@@ -22,5 +23,6 @@ export default function YourPoolPage() {
         <PoolVolume />
       </div>
     </section>
+    </div>
   );
 }

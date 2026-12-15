@@ -25,7 +25,7 @@ export default function ProductsInnovationPage() {
   const remote = prototypes[2];
 
   return (
-    <>
+    <div className="aqua-routed aqua-products-innovation">
       <section className="innovation-shell relative overflow-hidden px-5 py-20 text-white sm:px-8 lg:py-28">
         <div className="innovation-grid absolute inset-0 opacity-60" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/80 to-transparent" />
@@ -203,6 +203,6 @@ export default function ProductsInnovationPage() {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

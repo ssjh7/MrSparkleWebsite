@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
+    <div className="aqua-routed aqua-about">
       <section className="bg-[linear-gradient(180deg,#ecfeff,#ffffff)] px-5 py-16 sm:px-8 lg:py-24">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
           <div>
@@ -78,6 +78,6 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }
