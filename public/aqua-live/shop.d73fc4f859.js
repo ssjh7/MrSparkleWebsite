@@ -21,13 +21,20 @@ const products=[
 {id:'cover',name:'Pool covers',item:'Pool cover and roller',desc:'Explore cover options to suit your pool dimensions. Measurements and installation needs are confirmed at the quote stage.',sub:'Protect your pool'},
 {id:'spa',name:'Spa equipment',item:'Spa circulation equipment',desc:'Explore spa equipment and arrange an assessment to identify the right parts and repair options.',sub:'Spa maintenance'}];
 products.push(...CATALOGUE_DATA.items.map(p=>({id:p.id,name:p.name,item:p.name,sku:p.sku,brand:p.brand,category:p.category,referenceOnly:p.referenceOnly,manufacturerPart:p.manufacturerPart,desc:p.referenceOnly?"Compatibility reference. Model suitability, stock and price to be confirmed.":"Supplier reference. Availability, specifications and package contents to be confirmed.",sub:p.sku})));
-const services=[{title:'Pool servicing',image:'pool',desc:'Routine care and water testing for your swimming pool.'},{title:'Green pool recovery',image:'recovery',desc:'Request an assessment for cloudy, green or neglected water.'},{title:'Equipment installation',image:'equipment',desc:'Pumps, filters, chlorination and related installations.'},{title:'Leak detection & repairs',image:'clear',desc:'Tell us what is happening and request a site assessment.'},{title:'Renovation & resurfacing',image:'renovation',desc:'Pool surface improvements, renovations and repair work.'},{title:'Spa repairs',image:'spa',desc:'Arrange an inspection for spa faults and equipment issues.'}];
+const services=[
+ {title:'Pool servicing',image:ASSETS.pool,desc:'Routine care and water testing for your swimming pool.'},
+ {title:'Green pool recovery',image:ASSETS.recovery,desc:'Request an assessment for cloudy, green or neglected water.'},
+ {title:'Equipment installation',image:ASSETS.equipment,desc:'Pumps, filters, chlorination and related installations.'},
+ {title:'Leak detection & repairs',image:'/aqua-live/images/leak-repairs.cbecbf791d38.webp',alt:'Exposed pool plumbing and pipe unions at a repair site',desc:'Tell us what is happening and request a site assessment.'},
+ {title:'Renovation & resurfacing',image:ASSETS.renovation,desc:'Pool surface improvements, renovations and repair work.'},
+ {title:'Spa repairs',image:'/aqua-live/images/spa-repairs.767c430d7b67.webp',alt:'Illustration of a blue-tiled garden spa with built-in jets at dusk',position:'50% 22%',desc:'Arrange an inspection for spa faults and equipment issues.'}
+];
 const gallery=GALLERY_ASSETS;let activeGalleryType="All",activeGalleryPage=0;
 const getProduct=id=>products.find(p=>p.id===id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $$('[data-img]').forEach(x=>x.src=ASSETS[x.dataset.img]);
 $('#categories').innerHTML='';
-$('#servicesGrid').innerHTML=services.map(s=>`<article class="service"><img src="${ASSETS[s.image]}" alt="${escapeHTML(s.title)} by Mr Sparkle" decoding="async" loading="lazy"><div class="ms-service-copy"><h3>${s.title}</h3><p>${s.desc}</p><button class="secondary" data-book="${escapeHTML(s.title)}">Request this service</button></div></article>`).join('');
+$('#servicesGrid').innerHTML=services.map(s=>`<article class="service"><img src="${s.image}" alt="${escapeHTML(s.alt || s.title + ' by Mr Sparkle')}"${s.position ? ' style="object-position:' + s.position + '"' : ''} decoding="async" loading="lazy"><div class="ms-service-copy"><h3>${s.title}</h3><p>${s.desc}</p><button class="secondary" data-book="${escapeHTML(s.title)}">Request this service</button></div></article>`).join('');
 const WORK_PROJECTS=[{"id":"renovation","title":"Pool renovation","cover":"renovation","description":"","type":"Renovations","kind":"album","stages":[{"ids":["renovation"],"label":"Pool renovation"}]},{"id":"recovery","title":"Green pool recovery","cover":"recovery","description":"","type":"Pool care","kind":"album","stages":[{"ids":["recovery"],"label":"Green pool recovery"}]},{"id":"installation","title":"Equipment installation","cover":"installation","description":"","type":"Equipment","kind":"album","stages":[{"ids":["installation"],"label":"Equipment installation"}]}];
 // Folder-based portfolio. All images remain the approved originals in GALLERY_ASSETS.
 const workPhotoById=new Map(gallery.map(p=>[p.id,p]));
